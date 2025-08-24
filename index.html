@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClaimGuard — Protecting Vehicle Owners</title>
+  <meta name="description" content="Human-expert estimate audits powered by CollisionSS." />
+  <style>
+    :root{--ink:#0f172a;--muted:#475569;--bg:#f8fafc;--card:#ffffff;--line:#e2e8f0;--accent:#0ea5e9}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:linear-gradient(#f8fafc,#fff);color:var(--ink)}
+    a{color:inherit} .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    header{position:sticky;top:0;background:#fffefef0;backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:600;text-decoration:none}
+    .btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .hero{display:grid;grid-template-columns:1fr;gap:28px;padding:64px 0}
+    @media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}}
+    h1{font-size:40px;line-height:1.1;margin:0 0 10px} h2{font-size:28px;margin:0 0 16px}
+    p.lead{font-size:18px;color:var(--muted)}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    .pill{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;color:var(--ink);font-size:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+    .panel{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f1f5f9}
+    label{font-size:14px;color:var(--ink)}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+    textarea{min-height:90px}
+    .muted{color:var(--muted);font-size:12px}
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    .grid3{display:grid;gap:16px} @media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr)}}
+    details{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800">
+        <span>ClaimGuard</span>
+        <span style="color:#94a3b8;font-weight:600;font-size:12px">powered by CollisionSS</span>
+      </div>
+      <nav style="display:none;gap:18px" id="nav"></nav>
+      <a class="btn" href="#start">Get an audit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <h1>Trust the collision experts who fight for <u style="text-decoration-thickness:2px;text-underline-offset:4px">vehicle owners</u>.</h1>
+        <p class="lead">We audit your repair estimate for accuracy and fairness — using OEM procedures and real shop logic. We protect you from underpaid repairs and missing safety steps.</p>
+
+        <div class="pills" id="trust">
+          <span class="pill">NYS Reg 64 aware</span>
+          <span class="pill">OEM procedures first</span>
+          <span class="pill">No insurer bias</span>
+          <span class="pill">Managed by a veteran</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px">
+          <a class="btn" href="#how">Start your free estimate audit</a>
+          <a class="btn outline" href="#how">See how it works</a>
+        </div>
+        <p class="muted">By proceeding you agree to our <a href="#">Terms</a> and <a href="#">Privacy</a>.</p>
+      </div>
+
+      <div>
+        <div class="card" style="padding:16px">
+          <div class="panel">
+            <div style="font-size:14px;font-weight:600;margin-bottom:10px">Quick intake</div>
+            <form id="intake" class="grid" style="gap:10px">
+              <div><label>Your name</label><input name="name" required placeholder="Full name" /></div>
+              <div><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
+              <div><label>Phone</label><input name="phone" placeholder="(optional)" /></div>
+              <div>
+                <label>Who’s paying?</label>
+                <select name="payer"><option value="insurance">Insurance claim</option><option value="out_of_pocket">Out of pocket</option></select>
+              </div>
+              <div><label>Claim # (if you have one)</label><input name="claimNumber" placeholder="(optional)" /></div>
+              <div>
+                <label>Estimate file(s)</label>
+                <input name="files" type="file" multiple />
+                <p class="muted">PDF or images. If email fallback opens, attach files before sending.</p>
+              </div>
+              <div><label>Anything we should know?</label><textarea name="message" placeholder="Brief description or questions."></textarea></div>
+              <button class="btn" type="submit" id="submitBtn">Submit for audit</button>
+              <p class="muted" id="status"></p>
+            </form>
+          </div>
+          <p class="muted" style="margin:10px 0 0">Phase 1: human‑expert audit; AI learns in background.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2>How ClaimGuard works</h2>
+        <div class="grid3">
+          <div class="card" style="padding:14px"><strong>1. Upload your estimate</strong><p class="muted">Send us the shop or insurer estimate (PDF or photos).</p></div>
+          <div class="card" style="padding:14px"><strong>2. Expert review</strong><p class="muted">A veteran manager audits line‑by‑line using OEM procedures, ADAS rules, and state regs.</p></div>
+          <div class="card" style="padding:14px"><strong>3. Clear report</strong><p class="muted">You’ll receive a plain‑English PDF: what’s missing, what’s wrong, and what to fix.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <details><summary><strong>Is ClaimGuard a body shop or an insurer?</strong></summary><p class="muted">Neither. We’re your independent advocate. We review estimates for safety and fairness and point you to the right fix.</p></details>
+        <details><summary><strong>Who reviews my estimate?</strong></summary><p class="muted">Phase 1 is human‑expert led by a veteran collision manager. Our AI learns from those reviews to increase speed post‑launch.</p></details>
+        <details><summary><strong>What does the audit look for?</strong></summary><p class="muted">OEM procedures, ADAS calibration needs, blend requirements, parts correctness, labor categories, materials, and state‑specific rules.</p></details>
+        <details><summary><strong>How fast is the audit?</strong></summary><p class="muted">Turnaround depends on complexity; urgent cases get priority. You’ll always get a confirmed ETA after upload.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:grid;gap:20px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <strong style="color:var(--ink)">ClaimGuard</strong><span>• powered by CollisionSS</span>
+      </div>
+      <div class="muted">© <span id="year"></span> CollisionSS. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // —— Config ——
+    const FORMSPREE_ID = ""; // ← add your Formspree ID like "xyzabcd" to enable direct submissions
+    const SUPPORT_EMAIL = "support@yourdomain.com"; // ← replace with your real support email
+
+    // —— Year ——
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // —— Intake handler ——
+    const form = document.getElementById("intake");
+    const statusEl = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "";
+      submitBtn.disabled = true; submitBtn.textContent = "Submitting…";
+
+      const data = new FormData(form);
+
+      try {
+        if (FORMSPREE_ID) {
+          const resp = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+            method: "POST",
+            body: data,
+            headers: {"Accept":"application/json"}
+          });
+          if (!resp.ok) throw new Error("Formspree submission failed");
+          statusEl.textContent = "Thanks! We received your request. We’ll follow up shortly.";
+          form.reset();
+        } else {
+          // Fallback: open email client with prefilled body
+          const get = (k) => encodeURIComponent((data.get(k)||"").toString());
+          const body =
+            `Name: ${get("name")}\nEmail: ${get("email")}\nPhone: ${get("phone")}\n`+
+            `Payer: ${get("payer")}\nClaim #: ${get("claimNumber")}\n\n`+
+            `Message:\n${decodeURIComponent(get("message"))}\n\n`+
+            `(Attach your estimate PDF/images to this email before sending.)`;
+          const subject = `New Estimate Audit Request ${data.get("claimNumber") ? "(" + data.get("claimNumber") + ")" : ""}`;
+          window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          statusEl.textContent = "Your email client opened. Attach your files and send.";
+        }
+      } catch (err) {
+        statusEl.textContent = "There was a problem submitting. Please try again or email us directly.";
+      } finally {
+        submitBtn.disabled = false; submitBtn.textContent = "Submit for audit";
+      }
+    });
+  </script>
+</body>
+</html>
